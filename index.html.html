@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Nisa 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom right, #1a001f, #330033);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  margin-top: 40px;
+  animation: fadeIn 2s ease-in-out;
+}
+
+.slideshow {
+  position: relative;
+  max-width: 90%;
+  margin: 30px auto;
+}
+
+.slide {
+  display: none;
+  animation: fade 1.5s;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(255, 0, 100, 0.4);
+}
+
+.caption {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  padding: 0 15px;
+}
+
+.question {
+  font-size: 2rem;
+  margin-top: 40px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+button {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  margin: 20px;
+  transition: 0.3s;
+}
+
+.yes {
+  background: #ff4da6;
+  color: white;
+  box-shadow: 0 0 20px #ff4da6;
+}
+
+.yes:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 40px #ff99cc;
+}
+
+.no {
+  background: #666;
+  color: white;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+@keyframes fadeIn {
+  from {opacity: 0}
+  to {opacity: 1}
+}
+
+.hearts {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(100vh) scale(0.5); opacity: 1;}
+  100% {transform: translateY(-10vh) scale(1.2); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>For My Beautiful Nisa 🤍</h1>
+
+<div class="slideshow">
+  
+  <div class="slide">
+    <img src="photo1.jpg">
+    <div class="caption">Memory 1 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo2.jpg">
+    <div class="caption">Memory 2 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo3.jpg">
+    <div class="caption">Memory 3 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo4.jpg">
+    <div class="caption">Memory 4 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo5.jpg">
+    <div class="caption">Memory 5 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo6.jpg">
+    <div class="caption">Memory 6 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo7.jpg">
+    <div class="caption">Memory 7 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo8.jpg">
+    <div class="caption">Memory 8 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo9.jpg">
+    <div class="caption">Memory 9 with you — one of my forever favourites.</div>
+  </div>
+    
+  <div class="slide">
+    <img src="photo10.jpg">
+    <div class="caption">Memory 10 with you — one of my forever favourites.</div>
+  </div>
+    
+</div>
+
+<div class="question" id="valentineQuestion">
+  Nisa… will you be my Valentine? 🌹
+  <br>
+  <button class="yes" onclick="sayYes()">Yes 💖</button>
+  <button class="no" onclick="moveNo(this)">No 😜</button>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+  let slides = document.getElementsByClassName("slide");
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) {
+    document.getElementById("valentineQuestion").style.opacity = 1;
+    slideIndex = 1;
+  }
+  slides[slideIndex - 1].style.display = "block";
+  setTimeout(showSlides, 4000);
+}
+
+function sayYes() {
+  document.body.innerHTML = "<h1 style='margin-top:40vh;font-family:Great Vibes,cursive;font-size:3rem;'>You just made me the happiest man alive 🤍<br>I love you, Nisa 🌹</h1>";
+}
+
+function moveNo(button) {
+  button.style.position = "absolute";
+  button.style.top = Math.random() * 80 + "%";
+  button.style.left = Math.random() * 80 + "%";
+}
+
+function createHearts() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHearts, 500);
+</script>
+
+</body>
+</html>
